@@ -40,6 +40,7 @@ const out = join(root, "public/images/members", `${slug}.jpg`);
 const info = await sharp(src)
   .rotate() // スマホ写真の向き（EXIF）を反映してから切り抜く
   .resize(480, 640, { fit: "cover", position: "attention" }) // 顔などの目立つ所を残して 3:4 に
+  .flatten({ background: "#ffffff" }) // 透過PNGの透明部分は白に（JPEGでは黒になってしまうため）
   .jpeg({ quality: 85, mozjpeg: true })
   .toFile(out);
 
