@@ -47,13 +47,27 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.yokokubo-lab.com"),
+  // OG画像などの絶対URLの起点。プレビューでは deploy.yml が GitHub Pages のドメインを渡す
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_ORIGIN || "https://www.yokokubo-lab.com"),
   title: {
     default: "横窪研究室 | Yokokubo Lab, UTokyo",
     template: "%s | 横窪研究室",
   },
   description:
     "東京大学大学院情報学環・学際情報学府 横窪研究室。人と社会の幸福を育むテクノロジーをつくる。文化コンピューティングと都市と幸福の2つの領域で研究しています。",
+  /*
+   * OG画像は app/opengraph-image.png（Figma: OG_Image 378:661）。
+   * favicon は app/favicon.ico・icon.svg・apple-icon.png（Figma: LogoSymbol 376:492）。
+   * どれもファイルを置くだけで Next.js がタグを出す
+   */
+  openGraph: {
+    siteName: "横窪研究室 | Yokokubo Lab, UTokyo",
+    title: "横窪研究室 | Yokokubo Lab, UTokyo",
+    description: "人と社会の幸福を育むテクノロジーをつくる。東京大学大学院情報学環・学際情報学府 横窪研究室。",
+    locale: "ja_JP",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
   // プレビュー環境では検索エンジンに載せない
   ...(process.env.NEXT_PUBLIC_NOINDEX
     ? { robots: { index: false, follow: false } }

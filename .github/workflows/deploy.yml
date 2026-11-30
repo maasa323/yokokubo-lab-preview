@@ -28,6 +28,8 @@ jobs:
           # プレビュー用リポジトリだけ Variables で設定する（本番は未設定）
           NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH }}
           NEXT_PUBLIC_NOINDEX: ${{ vars.NOINDEX }}
+          # OG画像などの絶対URLの起点。プレビュー（BASE_PATH あり）は GitHub Pages のドメイン、本番は空（layout.tsx の既定）
+          NEXT_PUBLIC_SITE_ORIGIN: ${{ vars.BASE_PATH && format('https://{0}.github.io', github.repository_owner) || '' }}
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
