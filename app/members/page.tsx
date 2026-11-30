@@ -1,26 +1,46 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Body, Label, Row, Section } from "@/components/Layout";
+import { Body, Row, Section } from "@/components/Layout";
+import MemberProfile, { MemberPhoto } from "@/components/MemberProfile";
 import PageHeader from "@/components/PageHeader";
-import Placeholder from "@/components/Placeholder";
 import SectionHeading from "@/components/SectionHeading";
-import { asset, SHOW_MEMBERS } from "@/lib/site";
+import { LinkArrow } from "@/components/TextLink";
+import { faculty, GROUP_LABEL, students, type Member } from "@/lib/members";
+import { SHOW_MEMBERS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "メンバー",
   description: "横窪研究室のメンバーです。",
 };
 
-// 新しい順（11/30 横窪先生のご指定の順と文言。読点だけサイトの表記「、」にそろえる）
-const career = [
-  "博士（理学）、お茶の水女子大学",
-  "東京大学大学院情報学環 准教授（2026年〜現在）",
-  "東京大学大学院情報学環 助教（2023〜2026年）",
-  "青山学院大学 理工学部 情報テクノロジー学科 助教（2020〜2023年）",
-  "青山学院大学 理工学部 情報テクノロジー学科 助手（2017〜2020年）",
-  "Turku University of Applied Sciences (Finland), Visiting Researcher（2015年）",
-  "キヤノン株式会社（2012〜2017年）",
-];
+/**
+ * 学生のカード。写真・名前。カード全体が個人ページ（/members/[slug]、業績が見られる）へのリンク。
+ * 研究ページのカードと同じく、ホバーで名前に下線、矢印の色が変わる
+ */
+function StudentCard({ member, index }: { member: Member; index: number }) {
+  return (
+    <li
+      data-reveal
+      // 横に並んだカードは、右に行くほど少し遅らせる
+      style={{ "--reveal-delay": `${(index % 3) * 0.12}s` } as React.CSSProperties}
+    >
+      <Link href={`/members/${member.slug}`} className="group flex flex-col gap-4">
+        <MemberPhoto member={member} />
+        <div className="flex flex-col gap-2">
+          {member.role && <p className="text-[14px] tracking-[0.06em]">{member.role}</p>}
+          <h3 className="font-mincho text-[20px] leading-[1.4] font-extrabold tracking-[0.08em] decoration-1 underline-offset-4 group-hover:underline md:text-[22px]">
+            {member.name}
+            <span className="ml-2 inline-block align-middle">
+              <LinkArrow />
+            </span>
+          </h3>
+          <p className="font-display text-[16px] tracking-[0.02em]">{member.nameEn}</p>
+        </div>
+      </Link>
+    </li>
+  );
+}
 
 export default function MembersPage() {
   // 出さない設定のときは 404（lib/site.ts の SHOW_MEMBERS）
@@ -30,56 +50,29 @@ export default function MembersPage() {
     <>
       <PageHeader title="メンバー" />
 
+      {/* 教員：プロフィールをそのまま出す */}
       <Section tight>
-        <Row left={<SectionHeading>教員</SectionHeading>}>
-          <div className="flex flex-col gap-10">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={asset("/images/members/anna-yokokubo.jpg")}
-              alt="横窪 安奈"
-              width={480}
-              height={640}
-              className="block aspect-[3/4] w-full max-w-[240px] shrink-0 self-start object-cover"
-            />
-            <div className="flex min-w-0 flex-1 flex-col gap-10">
-              <div className="flex flex-col gap-3">
-                <p className="text-[14px] tracking-[0.06em]">准教授</p>
-                <h3 className="font-mincho text-[28px] leading-[1.4] font-extrabold tracking-[0.08em] md:text-[32px]">
-                  横窪 安奈
-                </h3>
-                <p className="font-serif text-[20px] font-medium">Anna Yokokubo, PhD</p>
-                <p className="pt-2 text-[14px] leading-[1.7] tracking-[0.04em]">
-                  東京大学大学院情報学環・学際情報学府 総合分析情報学コース
-                </p>
-              </div>
-              <Body>
-                専門：HCI、エンタテインメントコンピューティング、文化コンピューティング、行動変容、AI、スマートシティ
-              </Body>
-              <div className="flex flex-col gap-4">
-                <Label>Career 経歴</Label>
-                <ul className="flex flex-col">
-                  {career.map((c) => (
-                    <li key={c} className="border-t border-line py-3 font-mincho text-[16px] leading-[1.7] font-medium tracking-[0.03em] first:border-t-0 first:pt-0">
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="flex flex-col gap-4">
-                <Label>Books 主な著書</Label>
-                <p className="font-mincho text-[16px] leading-[1.7] font-medium tracking-[0.03em]">
-                  『東京計画2030』（インプレス、2026年）（仮）
-                </p>
-              </div>
-              <Placeholder label="researchmap へのリンク（仮）" className="h-12 w-full max-w-[320px]" />
-            </div>
+        <Row left={<SectionHeading>{GROUP_LABEL.faculty}</SectionHeading>}>
+          <div className="flex flex-col gap-24">
+            {faculty.map((m) => (
+              <MemberProfile key={m.slug} member={m} />
+            ))}
           </div>
         </Row>
       </Section>
 
+      {/* 学生：写真と名前のカードを並べ、個人ページへ */}
       <Section>
-        <Row left={<SectionHeading>学生</SectionHeading>}>
-          <Body>2027年から学生が加わります。（仮）</Body>
+        <Row left={<SectionHeading>{GROUP_LABEL.student}</SectionHeading>}>
+          {students.length > 0 ? (
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 md:gap-x-8">
+              {students.map((m, i) => (
+                <StudentCard key={m.slug} member={m} index={i} />
+              ))}
+            </ul>
+          ) : (
+            <Body>2027年から学生が加わります。（仮）</Body>
+          )}
         </Row>
       </Section>
     </>

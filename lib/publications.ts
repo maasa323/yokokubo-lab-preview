@@ -15,10 +15,31 @@ export type ScholarPub = {
   type: string;
 };
 
-/** 年ごとにまとめる（年が不明なものは最後） */
-export function getPublicationsByYear(): [string, ScholarPub[]][] {
+/** 空白をなくして小文字にする（「T Hamada」「t  hamada」を同じに扱う） */
+const normalize = (s: string) => s.replace(/\s+/g, "").toLowerCase();
+
+/**
+ * 著者に names のどれかが入っている論文かどうか。
+ * 欧文の名前は著者欄を「,」で区切った1人ずつと比べる（「A Yokokubo」が「MA Yokokubo」に当たらないように）。
+ * 和文の名前は Scholar の区切りがまちまち（「横窪， 安奈」など）なので、空白と区切りを除いた著者欄に含まれるかで見る
+ */
+export function hasAuthor(p: ScholarPub, names: readonly string[]) {
+  const people = p.authors.split(/[,，、]/).map(normalize);
+  const joined = normalize(p.authors).replace(/[,，、]/g, "");
+  return names.some((n) => {
+    const name = normalize(n);
+    return /[^\x00-\x7f]/.test(name) ? joined.includes(name) : people.includes(name);
+  });
+}
+
+/**
+ * 年ごとにまとめる（年が不明なものは最後）。
+ * authorNames を渡すと、その人が著者に入っている論文だけにする（メンバーの個人ページ）
+ */
+export function getPublicationsByYear(authorNames?: readonly string[]): [string, ScholarPub[]][] {
   const map = new Map<number, ScholarPub[]>();
   for (const p of cache as ScholarPub[]) {
+    if (authorNames && !hasAuthor(p, authorNames)) continue;
     const key = p.year || -1;
     if (!map.has(key)) map.set(key, []);
     map.get(key)!.push(p);
