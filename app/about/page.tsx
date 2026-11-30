@@ -4,6 +4,7 @@ import PageHeader from "@/components/PageHeader";
 import SectionHeading from "@/components/SectionHeading";
 import SymbolMotif from "@/components/SymbolMotif";
 import TextLink from "@/components/TextLink";
+import { SHOW_MEMBERS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "研究室について",
@@ -89,7 +90,9 @@ export default function AboutPage() {
 
           <div className="flex flex-wrap gap-x-10 gap-y-6">
             <TextLink href="/research" size="lg">研究を見る</TextLink>
-            <TextLink href="/members" size="lg">メンバー・募集について</TextLink>
+            {SHOW_MEMBERS && (
+              <TextLink href="/members" size="lg">メンバー・募集について</TextLink>
+            )}
           </div>
         </div>
       </Section>

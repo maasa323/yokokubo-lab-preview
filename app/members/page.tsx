@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Body, Label, Row, Section } from "@/components/Layout";
 import PageHeader from "@/components/PageHeader";
 import Placeholder from "@/components/Placeholder";
 import SectionHeading from "@/components/SectionHeading";
-import { asset } from "@/lib/site";
+import { asset, SHOW_MEMBERS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "メンバー",
@@ -22,6 +23,9 @@ const career = [
 ];
 
 export default function MembersPage() {
+  // 出さない設定のときは 404（lib/site.ts の SHOW_MEMBERS）
+  if (!SHOW_MEMBERS) notFound();
+
   return (
     <>
       <PageHeader title="メンバー" />

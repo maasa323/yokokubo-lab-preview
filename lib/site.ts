@@ -1,9 +1,17 @@
+/**
+ * メンバーページを出すかどうか。ここだけで切り替える。
+ * false にすると、ヘッダー・フッター・スマホのメニューから消え、
+ * 「研究室について」の「メンバー・募集について」のリンクも消え、/members 自体も 404 になる。
+ * リリース時は false にする予定（2026-11-30）
+ */
+export const SHOW_MEMBERS = true;
+
 export const navItems = [
   { href: "/about", label: "研究室について" },
   { href: "/research", label: "研究" },
   { href: "/publications", label: "業績" },
   { href: "/news", label: "お知らせ" },
-  { href: "/members", label: "メンバー" },
+  ...(SHOW_MEMBERS ? [{ href: "/members", label: "メンバー" }] : []),
 ] as const;
 
 export const SCHOLAR_PROFILE_URL =
