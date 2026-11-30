@@ -66,9 +66,9 @@ body {
   animation-delay: calc(0.3s + var(--d, 0s));
 }
 
-/* 揺れる：ひらき終わってから、それぞれの周期で */
+/* 揺れる：ひらき終わってから。全部の花びらが同じ周期（components/SymbolBloom.tsx の SWAY_S と合わせる） */
 .symbol-sway {
-  animation: symbol-sway var(--sway, 8s) ease-in-out infinite;
+  animation: symbol-sway 8s ease-in-out infinite;
   animation-delay: calc(3.7s + var(--d, 0s));
 }
 

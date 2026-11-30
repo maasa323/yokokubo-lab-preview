@@ -12,7 +12,7 @@ export default function Footer() {
             <img
               src={asset("/images/top/logo.svg")}
               alt="横窪研究室 Yokokubo Lab, UTokyo"
-              width={197.72}
+              width={198}
               height={48}
               className="block"
             />
@@ -41,7 +41,7 @@ export default function Footer() {
           </ul>
         </nav>
       </div>
-      <p className="font-display text-[12px] tracking-[0.12em] uppercase">© Yokokubo Lab</p>
+      <p className="font-display text-[14px] tracking-[0.12em] uppercase">© Yokokubo Lab</p>
     </footer>
   );
 }

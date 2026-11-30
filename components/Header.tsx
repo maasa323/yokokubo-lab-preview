@@ -50,7 +50,7 @@ export default function Header() {
           <img
             src={asset("/images/top/logo.svg")}
             alt="横窪研究室 Yokokubo Lab, UTokyo"
-            width={197.72}
+            width={198}
             height={48}
             className="block h-10 w-auto md:h-14"
           />

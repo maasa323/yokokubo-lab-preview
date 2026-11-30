@@ -11,7 +11,7 @@ import { Body, Lead, Row, Section } from "@/components/Layout";
 import PageHeader from "@/components/PageHeader";
 import Placeholder from "@/components/Placeholder";
 import SectionHeading from "@/components/SectionHeading";
-import TextLink from "@/components/TextLink";
+import TextLink, { LinkArrow } from "@/components/TextLink";
 import { areas, type Project } from "@/lib/research";
 
 export const metadata: Metadata = {
@@ -21,44 +21,66 @@ export const metadata: Metadata = {
 };
 
 /**
- * 個別の研究のカード（Figma: 335:2721）。画像・タイトル・発表・説明・キーワードの順。
- * 横に並んだカードでキーワードの高さがそろうよう、キーワードはカードの一番下に置く
+ * 個別の研究のカード（Figma: 335:2721）。画像・タイトル・著者・説明・Publication（会議と年）・Award（受賞）の順。
+ * カード全体が論文（DOI など）へのリンク。新しいタブで開き、見出しの最後に外部リンクの矢印を付ける。
+ * Publication と Award はキーワードと同じ見た目で、見出しと中身を横に並べる。
+ * 横に並んだカードで画像・見出し・説明・Publication の位置がそろうよう、
+ * カードは親のグリッドの4行分を subgrid で共有する（行の高さは並んだカードの中でいちばん高いものに合う）
  */
 function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const { paper } = project;
   return (
     <article
       data-reveal
-      className="flex flex-col gap-4"
+      className="row-span-4 grid grid-rows-subgrid gap-y-4"
       // 横に並んだカードは、右に行くほど少し遅らせる
       style={
         { "--reveal-delay": `${(index % 3) * 0.12}s` } as React.CSSProperties
       }
     >
-      {project.image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={project.image.src}
-          alt=""
-          width={project.image.width}
-          height={project.image.height}
-          loading="lazy"
-          className={`block aspect-[592/384] w-full ${project.image.fit === "contain" ? "bg-white object-contain p-4" : "object-cover"}`}
-        />
-      ) : (
-        <Placeholder label="写真" className="aspect-[592/384] w-full" />
-      )}
-      <div className="flex flex-col gap-3">
-        <h3 className="font-mincho text-[22px] leading-[1.4] font-extrabold tracking-[0.04em] md:text-[24px]">
-          {project.title}
-        </h3>
-        <p className="text-[14px] leading-[1.7] tracking-[0.04em]">
-          {project.meta}
-        </p>
-      </div>
-      <Body>{project.description}</Body>
-      <div className="mt-auto">
-        <Keywords tags={project.tags} />
-      </div>
+      <a
+        href={paper.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group row-span-4 grid grid-rows-subgrid gap-y-4"
+      >
+        {project.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={project.image.src}
+            alt=""
+            width={project.image.width}
+            height={project.image.height}
+            loading="lazy"
+            className={`block aspect-[592/384] w-full ${project.image.fit === "contain" ? "bg-white object-contain p-4" : "object-cover"}`}
+          />
+        ) : (
+          <Placeholder label="写真" className="aspect-[592/384] w-full" />
+        )}
+        <div className="flex flex-col gap-2">
+          <h3 className="font-mincho text-[22px] leading-[1.4] font-extrabold tracking-[0.04em] decoration-1 underline-offset-4 group-hover:underline md:text-[24px]">
+            {project.title}
+            <span className="ml-2 inline-block align-middle">
+              <LinkArrow external />
+            </span>
+            <span className="sr-only">（論文、新しいタブで開く）</span>
+          </h3>
+          <p className="font-mincho text-[14px] leading-[1.7] tracking-[0.04em]">
+            {paper.authors}
+          </p>
+        </div>
+        <Body>{project.description}</Body>
+        {/*
+          Publication と Award は、間に線を引かずひとつの罫線の枠にまとめる。
+          枠は行の高さいっぱいに伸ばし、横に並んだカードで上下の線の位置をそろえる（受賞のないカードは下が空く）
+        */}
+        <div className="flex flex-col gap-4 border-y border-black/15 py-6">
+          <Keywords label="Publication" tags={[`${paper.venue}（${paper.year}）`]} nowrap={false} row bare />
+          {project.award && (
+            <Keywords label="Award" tags={[project.award]} nowrap={false} row bare />
+          )}
+        </div>
+      </a>
     </article>
   );
 }

@@ -26,15 +26,39 @@ function AreaTitle({ area, as = "h3" }: { area: Area; as?: "h2" | "h3" | "p" }) 
   );
 }
 
-/** キーワード：上下に細い罫線、「/」で区切る（Figma: TOP 320:1534 の Keyword）。研究ページのカードでも使う */
-export function Keywords({ tags }: { tags: readonly string[] }) {
+/**
+ * キーワード：上下に細い罫線、「/」で区切る（Figma: TOP 320:1534 の Keyword）。
+ * 研究ページのカードでは、同じ見た目で発表（会議と年・受賞）を出す（label を変える）。
+ * nowrap=false で長い語の中でも折り返す（受賞名など、カード幅を超えるもの）。
+ * bare で罫線と上下の余白をなくす（いくつかの行をひとつの罫線の枠にまとめるとき。研究カードの Publication と Award）。
+ * row で見出しと中身を横に並べる（見出しは16px）。見出しの幅は固定（128px）にして、重ねた行同士で中身の左端をそろえる
+ */
+export function Keywords({
+  tags,
+  label = "Keyword",
+  nowrap = true,
+  bare = false,
+  row = false,
+}: {
+  tags: readonly string[];
+  label?: string;
+  nowrap?: boolean;
+  bare?: boolean;
+  row?: boolean;
+}) {
   return (
-    <div className="flex flex-col gap-6 border-y border-black/15 py-6">
-      <p className="font-display text-[20px] font-semibold tracking-[0.04em]">Keyword</p>
-      <ul className="flex flex-wrap gap-2 text-[14px] tracking-[0.04em]">
+    <div
+      className={`flex ${bare ? "" : "border-y border-black/15 py-6"} ${row ? "items-baseline" : "flex-col gap-6"}`}
+    >
+      <p
+        className={`font-display font-semibold tracking-[0.04em] ${row ? "w-32 shrink-0 text-[16px]" : "text-[20px]"}`}
+      >
+        {label}
+      </p>
+      <ul className="flex min-w-0 flex-wrap gap-2 text-[14px] tracking-[0.04em]">
         {/* 折り返したとき「/」が行末に残るよう、区切りは語の後ろに付ける */}
         {tags.map((t, i) => (
-          <li key={t} className="flex gap-2 whitespace-nowrap">
+          <li key={t} className={`flex gap-2 ${nowrap ? "whitespace-nowrap" : ""}`}>
             {t}
             {i < tags.length - 1 && <span aria-hidden="true">/</span>}
           </li>
@@ -143,7 +167,7 @@ export function NewsRow({
           {item.date}
         </time>
         {showCategory && item.category && (
-          <span className="bg-veil px-2 text-[12px] leading-[24px] tracking-[0.06em]">
+          <span className="bg-veil px-2 text-[14px] leading-[24px] tracking-[0.06em]">
             {item.category}
           </span>
         )}

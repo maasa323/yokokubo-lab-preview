@@ -14,7 +14,7 @@ export default function Tags({
       {items.map((t) => (
         <li
           key={t}
-          className={`bg-white/40 px-3 py-2 text-[12px] tracking-[0.04em] whitespace-nowrap ${display ? "font-display font-bold" : ""}`}
+          className={`bg-white/40 px-3 py-2 text-[14px] tracking-[0.04em] whitespace-nowrap ${display ? "font-display font-bold" : ""}`}
         >
           {t}
         </li>
