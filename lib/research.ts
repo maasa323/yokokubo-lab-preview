@@ -135,7 +135,7 @@ export const areas: Area[] = [
         description:
           "茶室の環境データの周期性を、光のゆらぎで見せるアンビエントメディアです。お茶室の新しいかたちを提案しました。",
         paper: {
-          authors: "横窪 安奈, 木村 健一",
+          authors: "Anna Yokokubo, Ken-ichi Kimura",
           year: 2010,
           venue: "日本デザイン学会 第57回研究発表大会",
           url: "https://doi.org/10.11247/jssd.57.0.P50.0",

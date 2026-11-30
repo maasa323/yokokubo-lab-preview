@@ -10,13 +10,15 @@ export const metadata: Metadata = {
   description: "横窪研究室のメンバーです。",
 };
 
+// 新しい順（11/30 横窪先生のご指定の順と文言。読点だけサイトの表記「、」にそろえる）
 const career = [
-  "キヤノン株式会社 研究開発部門（2012〜2017年）",
-  "Turku University of Applied Sciences, Visiting Researcher（2015年）",
-  "青山学院大学 理工学部 情報テクノロジー学科 助手（2017〜2020年）、助教（2020〜2023年）",
-  "東京大学大学院情報学環 助教（2023〜2026年）",
-  "東京大学大学院情報学環 准教授（2026年〜）",
   "博士（理学）、お茶の水女子大学",
+  "東京大学大学院情報学環 准教授（2026年〜現在）",
+  "東京大学大学院情報学環 助教（2023〜2026年）",
+  "青山学院大学 理工学部 情報テクノロジー学科 助教（2020〜2023年）",
+  "青山学院大学 理工学部 情報テクノロジー学科 助手（2017〜2020年）",
+  "Turku University of Applied Sciences (Finland), Visiting Researcher（2015年）",
+  "キヤノン株式会社（2012〜2017年）",
 ];
 
 export default function MembersPage() {
