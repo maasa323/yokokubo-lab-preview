@@ -23,6 +23,8 @@ export type Project = {
     width: number;
     height: number;
     fit?: "cover" | "contain";
+    /** 写真の右下に小さく重ねる図（あれば） */
+    inset?: { src: string; width: number; height: number };
   };
 };
 
@@ -131,7 +133,12 @@ export const areas: Area[] = [
       },
       {
         title: "幻庵",
-        image: { src: asset("/images/research/genan.jpg"), width: 600, height: 400 },
+        image: {
+          src: asset("/images/research/genan.jpg"),
+          width: 1027,
+          height: 666,
+          inset: { src: asset("/images/research/genan-diagram.png"), width: 373, height: 432 },
+        },
         description:
           "茶室の環境データの周期性を、光のゆらぎで見せるアンビエントメディアです。お茶室の新しいかたちを提案しました。",
         paper: {

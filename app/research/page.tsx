@@ -45,15 +45,28 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         className="group row-span-4 grid grid-rows-subgrid gap-y-4"
       >
         {project.image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={project.image.src}
-            alt=""
-            width={project.image.width}
-            height={project.image.height}
-            loading="lazy"
-            className={`block aspect-[592/384] w-full ${project.image.fit === "contain" ? "bg-white object-contain p-4" : "object-cover"}`}
-          />
+          <div className="relative">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.image.src}
+              alt=""
+              width={project.image.width}
+              height={project.image.height}
+              loading="lazy"
+              className={`block aspect-[592/384] w-full ${project.image.fit === "contain" ? "bg-white object-contain p-4" : "object-cover"}`}
+            />
+            {project.image.inset && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={project.image.inset.src}
+                alt=""
+                width={project.image.inset.width}
+                height={project.image.inset.height}
+                loading="lazy"
+                className="absolute right-2 bottom-2 block h-auto w-[28%]"
+              />
+            )}
+          </div>
         ) : (
           <Placeholder label="写真" className="aspect-[592/384] w-full" />
         )}
