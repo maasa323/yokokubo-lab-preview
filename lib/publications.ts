@@ -55,5 +55,5 @@ export const awards = [
   "AHs 2025 Honorable Mention Poster（Happiness Finder）",
   "AIoT行動変容学会 第9回研究会 優秀発表賞（2025）",
   "総務省 異能vation ノミネート（TracKenzan）",
-  "経済産業省 未踏ユース（2010年度、CADo）",
+  "経済産業省 未踏ユース（2010年度，CADo）",
 ] as const;

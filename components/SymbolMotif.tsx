@@ -20,7 +20,7 @@ export default function SymbolMotif({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="YokokuboのYを6方向に回転させて重ね、花の形にしたシンボル"
+      aria-label="YokokuboのYを6方向に回転させて重ね，花の形にしたシンボル"
       className={className}
     >
       <svg x={0} y={17} width={149} height={120} viewBox={Y_BOX}>

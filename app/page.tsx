@@ -52,14 +52,14 @@ export default function Home() {
           <div className="flex flex-col gap-12">
             <p className="font-mincho text-[20px] leading-[2] font-semibold tracking-[0.03em] md:text-[28px] md:leading-[2.2]">
               <span data-reveal="soft" className="block">
-                情報があふれ、いつもつながっている時代に、
+                情報があふれ，いつもつながっている時代に，
               </span>
               <span
                 data-reveal="soft"
                 className="block"
                 style={{ "--reveal-delay": "0.4s" } as React.CSSProperties}
               >
-                テクノロジーとどう向き合えば心豊かに暮らせるのか。
+                テクノロジーとどう向き合えば心豊かに暮らせるのか．
               </span>
             </p>
             <div
@@ -67,13 +67,13 @@ export default function Home() {
               style={{ "--reveal-delay": "0.9s" } as React.CSSProperties}
             >
               <Body loose>
-                横窪研究室は、この問いから研究をはじめています。
+                横窪研究室は，この問いから研究をはじめています．
                 <br />
-                大切にしているのは「スローデジタル」という考え方です。
+                大切にしているのは「スローデジタル」という考え方です．
                 <br className="hidden md:block" />
-                あえて時間をかけることで、深い理解や創造性を生む。
+                あえて時間をかけることで，深い理解や創造性を生む．
                 <br className="hidden md:block" />
-                そんなテクノロジーのあり方を探っています。
+                そんなテクノロジーのあり方を探っています．
               </Body>
             </div>
             <div
@@ -83,11 +83,11 @@ export default function Home() {
               <Body loose>
                 ヒューマンコンピュータインタラクション（HCI）と
                 <br className="hidden md:block" />
-                人とAIのインタラクション（HAI）を軸に、
+                人とAIのインタラクション（HAI）を軸に，
                 <br className="hidden md:block" />
-                ものをつくって問いながら、
+                ものをつくって問いながら，
                 <br className="hidden md:block" />
-                人の感性と精神的豊かさを育むテクノロジーを研究しています。
+                人の感性と精神的豊かさを育むテクノロジーを研究しています．
               </Body>
             </div>
           </div>
@@ -138,9 +138,9 @@ export default function Home() {
         <div className="flex flex-col gap-16">
           <div data-reveal>
             <Lead>
-              文化と都市。2つの領域で、
+              文化と都市．2つの領域で，
               <br className="hidden sm:block" />
-              人と社会の幸福を育むテクノロジーを研究しています。
+              人と社会の幸福を育むテクノロジーを研究しています．
             </Lead>
           </div>
           {/* 2つの領域をアイコンつきで横に並べる（Figma: TOP 320:1534 の Areas） */}
@@ -166,7 +166,7 @@ export default function Home() {
           <div className="flex flex-col gap-16 md:gap-24">
             <p className="font-mincho text-[20px] leading-[1.7] font-semibold tracking-[0.03em] md:text-[24px]">
               <JointLabLink />
-              の一員として、企業や研究機関と一緒に、研究を暮らしや都市で使われる形にしています。
+              の一員として，企業や研究機関と一緒に，研究を暮らしや都市で使われる形にしています．
             </p>
             <XipfCard />
             <Partners />

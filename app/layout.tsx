@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     template: "%s | 横窪研究室",
   },
   description:
-    "東京大学大学院情報学環・学際情報学府 横窪研究室。人と社会の幸福を育むテクノロジーをつくる。文化コンピューティングと都市と幸福の2つの領域で研究しています。",
+    "東京大学大学院情報学環・学際情報学府 横窪研究室．人と社会の幸福を育むテクノロジーをつくる．文化コンピューティングと都市と幸福の2つの領域で研究しています．",
   /*
    * OG画像は app/opengraph-image.png（Figma: OG_Image 378:661）。
    * favicon は app/favicon.ico・icon.svg・apple-icon.png（Figma: LogoSymbol 376:492）。
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: "横窪研究室 | Yokokubo Lab, UTokyo",
     title: "横窪研究室 | Yokokubo Lab, UTokyo",
-    description: "人と社会の幸福を育むテクノロジーをつくる。東京大学大学院情報学環・学際情報学府 横窪研究室。",
+    description: "人と社会の幸福を育むテクノロジーをつくる．東京大学大学院情報学環・学際情報学府 横窪研究室．",
     locale: "ja_JP",
     type: "website",
   },

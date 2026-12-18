@@ -8,12 +8,14 @@ type Filter = "すべて" | NewsCategory;
 
 export default function NewsList({ items }: { items: NewsItem[] }) {
   const [filter, setFilter] = useState<Filter>("すべて");
+  /** お知らせが1件もない種類は、ボタンを出さない */
+  const used = newsCategories.filter((c) => items.some((i) => i.category === c));
   const shown = filter === "すべて" ? items : items.filter((i) => i.category === filter);
 
   return (
     <div className="flex flex-col gap-12">
       <div role="group" aria-label="種類で絞り込む" className="flex flex-wrap gap-2">
-        {(["すべて", ...newsCategories] as Filter[]).map((f) => (
+        {(["すべて", ...used] as Filter[]).map((f) => (
           <button
             key={f}
             type="button"
@@ -32,7 +34,7 @@ export default function NewsList({ items }: { items: NewsItem[] }) {
           ))}
         </ul>
       ) : (
-        <p className="font-mincho text-[16px]">このカテゴリーのお知らせはまだありません。</p>
+        <p className="font-mincho text-[16px]">お知らせはまだありません．</p>
       )}
     </div>
   );

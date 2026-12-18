@@ -11,7 +11,7 @@ import { SHOW_MEMBERS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "メンバー",
-  description: "横窪研究室のメンバーです。",
+  description: "横窪研究室のメンバーです．",
 };
 
 /**
@@ -71,7 +71,7 @@ export default function MembersPage() {
               ))}
             </ul>
           ) : (
-            <Body>2027年から学生が加わります。（仮）</Body>
+            <Body>2027年から学生が加わります．</Body>
           )}
         </Row>
       </Section>

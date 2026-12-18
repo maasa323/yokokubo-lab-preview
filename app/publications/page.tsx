@@ -9,7 +9,7 @@ import { SCHOLAR_PROFILE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "業績",
-  description: "横窪研究室の論文・発表・受賞の一覧です。論文・発表はGoogle Scholarから取得しています。",
+  description: "横窪研究室の論文・発表・受賞の一覧です．論文・発表はGoogle Scholarから取得しています．",
 };
 
 export default function PublicationsPage() {
@@ -25,7 +25,7 @@ export default function PublicationsPage() {
             <PublicationList byYear={byYear} />
             <div className="flex flex-col gap-4">
               <p className="text-[14px] tracking-[0.04em] text-ink-muted">
-                Google Scholarから新しい順に最大100件を表示しています。
+                Google Scholarから新しい順に最大100件を表示しています．
               </p>
               <div>
                 <TextLink href={SCHOLAR_PROFILE_URL} external>

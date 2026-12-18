@@ -28,7 +28,7 @@ export async function generateMetadata({
   if (!member) return {};
   return {
     title: member.name,
-    description: `横窪研究室 ${member.name}（${member.nameEn}）のプロフィールと業績です。`,
+    description: `横窪研究室 ${member.name}（${member.nameEn}）のプロフィールと業績です．`,
   };
 }
 
@@ -62,11 +62,11 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
             <div className="flex flex-col gap-16">
               <PublicationList byYear={byYear} />
               <p className="text-[14px] tracking-[0.04em] text-ink-muted">
-                研究室のGoogle Scholar（新しい順に最大100件）から表示しています。
+                研究室のGoogle Scholar（新しい順に最大100件）から表示しています．
               </p>
             </div>
           ) : (
-            <Body>まだ業績はありません。</Body>
+            <Body>まだ業績はありません．</Body>
           )}
         </Row>
       </Section>

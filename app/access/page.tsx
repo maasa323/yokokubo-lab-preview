@@ -13,7 +13,7 @@ export default function AccessRedirect() {
     <>
       <meta httpEquiv="refresh" content="0; url=/about#access" />
       <Section tight>
-        <p className="pb-6 font-mincho text-[16px]">アクセスは「研究室について」のページに移りました。</p>
+        <p className="pb-6 font-mincho text-[16px]">アクセスは「研究室について」のページに移りました．</p>
         <TextLink href="/about#access">アクセス・お問い合わせ</TextLink>
       </Section>
     </>

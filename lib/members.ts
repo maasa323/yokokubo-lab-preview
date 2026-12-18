@@ -39,14 +39,14 @@ export const members: Member[] = [
     group: "faculty",
     role: "准教授",
     name: "横窪 安奈",
-    nameEn: "Anna Yokokubo, PhD",
+    nameEn: "Anna Yokokubo, PhD（PI）",
     photo: { src: asset("/images/members/anna-yokokubo.jpg"), width: 480, height: 640 },
     affiliation: "東京大学大学院情報学環・学際情報学府 総合分析情報学コース",
     specialty:
-      "HCI、エンタテインメントコンピューティング、文化コンピューティング、行動変容、AI、スマートシティ",
-    // 新しい順（11/30 横窪先生のご指定の順と文言。読点だけサイトの表記「、」にそろえる）
+      "HCI，HAI，文化コンピューティング，AIとIoTを組み合わせた行動変容，スマートシティ",
+    // 新しい順（11/30 横窪先生のご指定の順と文言。句読点だけサイトの表記「，．」にそろえる）
     career: [
-      "博士（理学）、お茶の水女子大学",
+      "博士（理学），お茶の水女子大学",
       "東京大学大学院情報学環 准教授（2026年〜現在）",
       "東京大学大学院情報学環 助教（2023〜2026年）",
       "青山学院大学 理工学部 情報テクノロジー学科 助教（2020〜2023年）",
@@ -54,7 +54,6 @@ export const members: Member[] = [
       "Turku University of Applied Sciences (Finland), Visiting Researcher（2015年）",
       "キヤノン株式会社（2012〜2017年）",
     ],
-    books: ["『東京計画2030』（インプレス、2026年）（仮）"],
   },
 ];
 

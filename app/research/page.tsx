@@ -17,7 +17,7 @@ import { areas, type Project } from "@/lib/research";
 export const metadata: Metadata = {
   title: "研究",
   description:
-    "文化と都市。2つの領域で、人と社会の幸福を育むテクノロジーを研究しています。文化コンピューティング、都市と幸福、共同研究。",
+    "文化と都市．2つの領域で，人と社会の幸福を育むテクノロジーを研究しています．文化コンピューティング，都市と幸福，共同研究．",
 };
 
 /**
@@ -76,7 +76,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <span className="ml-2 inline-block align-middle">
               <LinkArrow external />
             </span>
-            <span className="sr-only">（論文、新しいタブで開く）</span>
+            <span className="sr-only">（論文，新しいタブで開く）</span>
           </h3>
           <p className="font-mincho text-[14px] leading-[1.7] tracking-[0.04em]">
             {paper.authors}
@@ -107,9 +107,9 @@ export default function ResearchPage() {
       <Section tight>
         <div data-reveal className="flex flex-col gap-6">
           <Lead>
-            文化と都市。2つの領域で、
+            文化と都市．2つの領域で，
             <br className="hidden sm:block" />
-            人と社会の幸福を育むテクノロジーを研究しています。
+            人と社会の幸福を育むテクノロジーを研究しています．
           </Lead>
           <div className="flex flex-wrap gap-x-10 gap-y-4">
             {areas.map((area) => (
@@ -143,9 +143,10 @@ export default function ResearchPage() {
           <div className="flex flex-col gap-16 md:gap-24">
             <p className="font-mincho text-[20px] leading-[1.7] font-semibold tracking-[0.03em] md:text-[24px]">
               <JointLabLink />
-              の一員として、企業や研究機関と一緒に、研究を暮らしや都市で使われる形にしています。
+              の一員として，企業や研究機関と一緒に，研究を暮らしや都市で使われる形にしています．
             </p>
             <XipfCard />
+            {/* 社会連携講座：名称・説明・リンクが決まるまで非表示。決まったらコメントを外して差し替える
             <div className="flex flex-col gap-6">
               <h3 className="font-mincho text-[20px] font-extrabold tracking-[0.04em]">
                 社会連携講座
@@ -155,21 +156,8 @@ export default function ResearchPage() {
                 className="h-24 w-full"
               />
             </div>
+            */}
             <Partners />
-            <div className="flex flex-col gap-6">
-              <h3 className="font-mincho text-[20px] font-extrabold tracking-[0.04em]">
-                過去の共同研究
-              </h3>
-              <Placeholder
-                label="相手先・期間・テーマの一覧（仮）"
-                className="h-24 w-full"
-              />
-              <Body>
-                Turku University of Applied
-                Sciences（フィンランド）：CADoの評価実験（AVI
-                2012）、VRドッジボール（2020）（仮）
-              </Body>
-            </div>
           </div>
         </Row>
       </Section>

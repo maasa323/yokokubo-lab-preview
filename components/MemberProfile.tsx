@@ -64,9 +64,6 @@ export default function MemberProfile({ member }: { member: Member }) {
             ))}
           </div>
         )}
-        {member.group === "faculty" && (
-          <Placeholder label="researchmap へのリンク（仮）" className="h-12 w-full max-w-[320px]" />
-        )}
       </div>
     </div>
   );

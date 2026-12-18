@@ -1,6 +1,6 @@
 import type { Area } from "@/lib/research";
 import { partners } from "@/lib/research";
-import type { NewsItem } from "@/lib/news";
+import { parseNewsTitle, type NewsItem } from "@/lib/news";
 import { Body, Row } from "./Layout";
 import TextLink, { LinkArrow, LinkUnderline } from "./TextLink";
 import { JOINT_LAB_URL, XIPF_URL, asset } from "@/lib/site";
@@ -144,17 +144,20 @@ export function NewsRow({
   /** 下に細い罫線を引き、行の上下に余白をとる（Figma: TOP 320:1534 の NewsItem） */
   divided?: boolean;
 }) {
-  const title = item.url ? (
-    <a
-      href={item.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="underline-offset-4 hover:underline"
-    >
-      {item.title}
-    </a>
-  ) : (
-    item.title
+  const title = parseNewsTitle(item.title).map(({ text, url }, i) =>
+    url ? (
+      <a
+        key={i}
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline decoration-ink/40 decoration-1 underline-offset-4 transition-colors hover:decoration-ink"
+      >
+        {text}
+      </a>
+    ) : (
+      text
+    ),
   );
   return (
     <li
@@ -201,7 +204,7 @@ export function XipfCard() {
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         <Body>
-          企業や組織ごとに分かれているデータをつなぎ、組織をまたいで使えるようにするデータ連携基盤のコンソーシアムです。越塚研究室とソフトバンクが中心となって設立しました。
+          企業や組織ごとに分かれているデータをつなぎ，組織をまたいで使えるようにするデータ連携基盤のコンソーシアムです．
         </Body>
         {/* TextLink と同じ見た目（カード自体が a なので、中は span にする） */}
         <span className="relative inline-flex items-center gap-3 self-start pb-2 text-[14px] font-medium tracking-[0.04em]">

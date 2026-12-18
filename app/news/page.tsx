@@ -6,7 +6,7 @@ import NewsList from "./NewsList";
 
 export const metadata: Metadata = {
   title: "お知らせ",
-  description: "横窪研究室の受賞・発表・メディア掲載などのお知らせです。",
+  description: "横窪研究室の受賞・発表・メディア掲載などのお知らせです．",
 };
 
 /** 1カラム：左端を見出しにそろえる */
